@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CINEVIEW - AI Movie Discovery</title>
+<meta name="description" content="Discover trending movies, genre collections, and AI-powered recommendations."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: { colors: {
+    "primary": "#a3a6ff", "primary-dim": "#6063ee", "on-primary": "#0f00a4",
+    "secondary": "#f8a010", "on-secondary": "#4a2c00", "tertiary": "#ff6f7e",
+    "error": "#ff6e84", "on-surface": "#dee5ff", "on-surface-variant": "#a3aac4",
+    "surface": "#060e20", "background": "#060e20",
+    "surface-container": "#0f1930", "surface-container-low": "#091328",
+    "surface-container-high": "#141f38", "surface-container-highest": "#192540",
+    "surface-bright": "#1f2b49", "outline-variant": "#40485d",
+    "on-primary-fixed": "#000000", "surface-container-lowest": "#000000",
+    "primary-fixed": "#9396ff"
+  }, fontFamily: { "headline": ["Plus Jakarta Sans"], "body": ["Inter"] } } }
+}
+</script>
+<style>
+body { background: #060e20; color: #dee5ff; }
+.cscroll::-webkit-scrollbar { height: 4px; }
+.cscroll::-webkit-scrollbar-thumb { background: #192540; border-radius: 10px; }
+</style>
+</head>
+<body class="font-body">
+
+<header class="fixed top-0 w-full z-50 bg-[#060e20]/60 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(99,102,241,0.12)]">
+  <div class="flex justify-between items-center w-full px-8 py-4">
+    <div class="flex items-center gap-12">
+      <span class="text-2xl font-black tracking-tighter text-[#dee5ff] uppercase font-headline"><a href="/">CINEVIEW</a></span>
+      <nav class="hidden md:flex gap-8 items-center">
+        <a class="font-headline text-sm text-[#a3aac4] hover:text-[#dee5ff] transition-colors" href="/search">Discovery</a>
+        <a class="font-headline text-sm text-[#dee5ff] border-b-2 border-[#6366f1] pb-1" href="/">Trending</a>
+        <a class="font-headline text-sm text-[#a3aac4] hover:text-[#dee5ff] transition-colors" href="#genres">Genres</a>
+        <a class="font-headline text-sm text-[#a3aac4] hover:text-[#dee5ff] transition-colors" href="/profile">Profile</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-4">
+      <button class="p-2 hover:bg-[#1f2b49]/50 transition-all rounded-full text-[#a3a6ff]">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <a href="/profile" class="p-2 hover:bg-[#1f2b49]/50 transition-all rounded-full text-[#a3a6ff]">
+        <span class="material-symbols-outlined">account_circle</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="pt-0">
+  <section class="relative h-[90vh] w-full flex items-center overflow-hidden" id="hero-section">
+    <div class="absolute inset-0 z-0">
+      <img id="hero-backdrop" class="w-full h-full object-cover" src="" alt=""/>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#060e20] via-[#060e20]/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#060e20] via-transparent to-transparent"></div>
+    </div>
+    <div class="relative z-10 px-8 md:px-16 w-full max-w-4xl">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-3">
+          <span class="bg-[#f8a010] px-3 py-1 rounded-sm text-[10px] font-bold tracking-[0.2em] text-[#4a2c00] uppercase">Trending Today</span>
+        </div>
+        <h1 id="hero-title" class="font-headline text-5xl md:text-8xl font-black tracking-tighter text-white leading-tight">Loading...</h1>
+        <p id="hero-overview" class="max-w-xl text-[#a3aac4] text-lg leading-relaxed"></p>
+        <p id="hero-meta" class="text-[#a3a6ff] font-bold text-sm"></p>
+        <a id="hero-link" href="#" class="w-fit px-8 py-4 bg-gradient-to-br from-[#a3a6ff] to-[#6063ee] rounded-full flex items-center gap-3 hover:shadow-[0_0_24px_rgba(163,166,255,0.3)] transition-all mt-4">
+          <span class="material-symbols-outlined text-black" style="font-variation-settings:'FILL' 1;">play_arrow</span>
+          <span class="font-headline font-bold text-black uppercase tracking-tight">View Movie</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="flex flex-col gap-24 py-12 bg-[#060e20]">
+    <section class="px-8">
+      <div class="flex justify-between items-end mb-8">
+        <div>
+          <span class="text-[#f8a010] text-[10px] tracking-[0.2em] uppercase mb-2 block">Personalized</span>
+          <h2 class="font-headline text-3xl font-bold tracking-tight text-[#dee5ff]">Top Picks For You</h2>
+        </div>
+        <a href="/search" class="text-[#a3a6ff] text-xs tracking-widest uppercase hover:underline">View All</a>
+      </div>
+      <div id="recommendations-row" class="flex gap-6 overflow-x-auto pb-8 cscroll snap-x">
+        <div class="flex-none w-64 aspect-[2/3] rounded-xl bg-[#0f1930] animate-pulse"></div>
+        <div class="flex-none w-64 aspect-[2/3] rounded-xl bg-[#0f1930] animate-pulse"></div>
+        <div class="flex-none w-64 aspect-[2/3] rounded-xl bg-[#0f1930] animate-pulse"></div>
+        <div class="flex-none w-64 aspect-[2/3] rounded-xl bg-[#0f1930] animate-pulse"></div>
+      </div>
+    </section>
+
+    <section class="bg-[#091328] py-20">
+      <div class="px-8">
+        <div class="mb-12 text-center">
+          <h2 class="font-headline text-4xl font-extrabold tracking-tighter text-[#dee5ff]">Trending Now</h2>
+          <p class="text-[#a3aac4] mt-2 tracking-widest uppercase text-xs">Global top watches this week</p>
+        </div>
+        <div id="trending-grid" class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-auto md:h-[600px]">
+          <div class="md:col-span-2 md:row-span-2 rounded-xl bg-[#0f1930] animate-pulse"></div>
+          <div class="md:col-span-2 rounded-xl bg-[#0f1930] animate-pulse"></div>
+          <div class="rounded-xl bg-[#0f1930] animate-pulse"></div>
+          <div class="rounded-xl bg-[#0f1930] animate-pulse"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-8 pb-12" id="genres">
+      <h2 class="font-headline text-3xl font-bold tracking-tight text-[#dee5ff] mb-10">Genre Collections</h2>
+      <div id="genre-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="aspect-video rounded-xl bg-[#0f1930] animate-pulse"></div>
+        <div class="aspect-video rounded-xl bg-[#0f1930] animate-pulse"></div>
+        <div class="aspect-video rounded-xl bg-[#0f1930] animate-pulse"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="bg-[#060e20] w-full py-12 border-t border-[#40485d]/15">
+  <div class="flex flex-col md:flex-row justify-between items-center px-12 gap-6">
+    <span class="text-lg font-bold text-[#dee5ff] font-headline"><a href="/">CINEVIEW</a></span>
+    <span class="text-xs tracking-widest uppercase text-[#6366f1]">© 2025 CINEVIEW. AI-POWERED MOVIE DISCOVERY.</span>
+  </div>
+</footer>
+
+<script>
+function movieCard(m) {
+  var poster = m.poster || ('https://placehold.co/320x480/0f1930/a3a6ff?text=' + encodeURIComponent(m.title));
+  var link = m.id ? '/movie?id=' + m.id : '#';
+  return '<a href="' + link + '" class="group relative flex-none w-64 aspect-[2/3] rounded-xl overflow-hidden snap-start cursor-pointer transition-all duration-500 hover:scale-[1.02] block">'
+    + '<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="' + poster + '" alt="' + m.title + '" loading="lazy"/>'
+    + '<div class="absolute inset-0 bg-gradient-to-t from-[#192540] via-transparent to-transparent"></div>'
+    + '<div class="absolute bottom-0 w-full p-5">'
+    + '<span class="text-[10px] font-bold text-[#a3a6ff] border border-[#a3a6ff]/30 px-2 py-1 rounded">&#11088; ' + m.rating + '</span>'
+    + '<h3 class="font-headline text-lg font-bold text-white mt-2">' + m.title + '</h3>'
+    + '<p class="text-xs text-[#a3aac4] mt-1">' + (m.year || '') + '</p>'
+    + '</div></a>';
+}
+
+async function loadHero() {
+  try {
+    var m = await fetch('/api/featured').then(function(r) { return r.json(); });
+    document.getElementById('hero-backdrop').src = m.backdrop || m.poster || '';
+    document.getElementById('hero-backdrop').alt = m.title;
+    document.getElementById('hero-title').textContent = m.title.toUpperCase();
+    document.getElementById('hero-overview').textContent = m.overview;
+    document.getElementById('hero-meta').textContent = 'Rating: ' + m.rating + '/10  |  ' + (m.year || '');
+    if (m.id) document.getElementById('hero-link').href = '/movie?id=' + m.id;
+  } catch(e) { console.error('Hero error', e); }
+}
+
+async function loadRecommendations() {
+  try {
+    var data = await fetch('/api/recommendations').then(function(r) { return r.json(); });
+    document.getElementById('recommendations-row').innerHTML = data.movies.map(movieCard).join('');
+  } catch(e) { console.error('Recs error', e); }
+}
+
+async function loadTrending() {
+  try {
+    var data = await fetch('/api/trending').then(function(r) { return r.json(); });
+    var movies = data.movies || [];
+    if (movies.length < 4) return;
+    var f = movies[0], s = movies[1], t3 = movies[2], t4 = movies[3];
+    document.getElementById('trending-grid').innerHTML =
+      '<a href="/movie?id=' + f.id + '" class="md:col-span-2 md:row-span-2 relative group rounded-xl overflow-hidden cursor-pointer shadow-lg block">'
+      + '<img class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" src="' + (f.backdrop || f.poster) + '" alt="' + f.title + '" loading="lazy"/>'
+      + '<div class="absolute inset-0 bg-gradient-to-t from-[#060e20] via-transparent to-transparent"></div>'
+      + '<div class="absolute bottom-0 p-8">'
+      + '<div class="flex items-center gap-3 mb-4"><span class="w-2 h-2 rounded-full bg-[#ff6e84] animate-pulse"></span>'
+      + '<span class="text-[#ff6e84] text-[10px] tracking-[0.2em] font-bold uppercase">Trending #1</span></div>'
+      + '<h3 class="font-headline text-4xl font-black text-white mb-2 tracking-tight">' + f.title.toUpperCase() + '</h3>'
+      + '<p class="text-[#a3aac4] max-w-sm mb-4 line-clamp-3">' + f.overview + '</p>'
+      + '<span class="text-[#a3a6ff] font-bold text-sm">&#11088; ' + f.rating + ' &middot; ' + f.year + '</span>'
+      + '</div></a>'
+      + '<a href="/movie?id=' + s.id + '" class="md:col-span-2 relative group rounded-xl overflow-hidden cursor-pointer block">'
+      + '<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="' + (s.backdrop || s.poster) + '" alt="' + s.title + '" loading="lazy"/>'
+      + '<div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>'
+      + '<div class="absolute inset-0 flex items-center p-8"><div>'
+      + '<h3 class="font-headline text-2xl font-bold text-white mb-1">' + s.title + '</h3>'
+      + '<p class="text-xs text-[#a3aac4] uppercase">&#11088; ' + s.rating + ' &middot; ' + s.year + '</p>'
+      + '</div></div></a>'
+      + '<a href="/movie?id=' + t3.id + '" class="relative group rounded-xl overflow-hidden cursor-pointer block">'
+      + '<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="' + t3.poster + '" alt="' + t3.title + '" loading="lazy"/>'
+      + '<div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>'
+      + '<div class="absolute bottom-4 left-4">'
+      + '<h3 class="font-headline text-lg font-bold text-white">' + t3.title + '</h3>'
+      + '<p class="text-xs text-[#a3a6ff]">&#11088; ' + t3.rating + '</p>'
+      + '</div></a>'
+      + '<a href="/movie?id=' + t4.id + '" class="relative group rounded-xl overflow-hidden cursor-pointer block">'
+      + '<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="' + t4.poster + '" alt="' + t4.title + '" loading="lazy"/>'
+      + '<div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors"></div>'
+      + '<div class="absolute bottom-4 left-4">'
+      + '<h3 class="font-headline text-lg font-bold text-white">' + t4.title + '</h3>'
+      + '<p class="text-xs text-[#a3a6ff]">&#11088; ' + t4.rating + '</p>'
+      + '</div></a>';
+  } catch(e) { console.error('Trending error', e); }
+}
+
+var GENRES = [
+  { name: 'Sci-Fi', color: '#a3a6ff' },
+  { name: 'Action', color: '#ff6f7e' },
+  { name: 'Comedy', color: '#f8a010' }
+];
+
+async function loadGenres() {
+  var grid = document.getElementById('genre-grid');
+  grid.innerHTML = '';
+  for (var i = 0; i < GENRES.length; i++) {
+    var g = GENRES[i];
+    try {
+      var data = await fetch('/api/genre/' + g.name).then(function(r) { return r.json(); });
+      var movie = data.movies && data.movies[0];
+      if (!movie) continue;
+      var bg = movie.backdrop || movie.poster;
+      grid.innerHTML += '<a href="/search?q=' + g.name + '" class="group relative aspect-video rounded-xl overflow-hidden cursor-pointer block">'
+        + '<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="' + bg + '" alt="' + g.name + '" loading="lazy"/>'
+        + '<div class="absolute inset-0 bg-gradient-to-t from-[#192540] via-[#192540]/20 to-transparent"></div>'
+        + '<div class="absolute inset-0 flex flex-col items-center justify-center">'
+        + '<h3 class="font-headline text-4xl font-black text-white tracking-tighter uppercase mb-2">' + g.name + '</h3>'
+        + '<div class="h-0.5 w-12 transition-all duration-500 group-hover:w-24" style="background:' + g.color + '"></div>'
+        + '</div></a>';
+    } catch(e) { console.error('Genre error', g.name, e); }
+  }
+}
+
+loadHero();
+loadRecommendations();
+loadTrending();
+loadGenres();
+</script>
+</body></html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CINEVIEW – Movie Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode:"class",
+    theme:{extend:{colors:{
+      "primary":"#a3a6ff","primary-dim":"#6063ee","on-primary":"#0f00a4","primary-fixed":"#9396ff",
+      "secondary":"#f8a010","on-secondary":"#4a2c00","tertiary":"#ff6f7e","error":"#ff6e84",
+      "on-surface":"#dee5ff","on-surface-variant":"#a3aac4","surface":"#060e20","background":"#060e20",
+      "surface-container":"#0f1930","surface-container-low":"#091328","surface-container-high":"#141f38",
+      "surface-container-highest":"#192540","surface-bright":"#1f2b49","outline-variant":"#40485d",
+      "on-primary-fixed":"#000000","on-tertiary":"#490010"
+    },fontFamily:{"headline":["Plus Jakarta Sans"],"body":["Inter"]}}}
+  }
+</script>
+<style>
+  body{background:#060e20;color:#dee5ff;}
+  .glass{background:rgba(15,25,48,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
+  .provider-logo{width:48px;height:48px;border-radius:12px;object-fit:cover;}
+  .cast-scroll::-webkit-scrollbar{height:4px;}
+  .cast-scroll::-webkit-scrollbar-thumb{background:#192540;border-radius:10px;}
+</style>
+</head>
+<body class="font-body min-h-screen">
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-[#060e20]/60 backdrop-blur-xl shadow-[0_4px_24px_0_rgba(99,102,241,0.1)]">
+  <div class="flex justify-between items-center w-full px-8 py-4">
+    <div class="text-2xl font-black tracking-tighter text-[#dee5ff] uppercase font-headline"><a href="/">CINEVIEW</a></div>
+    <nav class="hidden md:flex items-center gap-8 text-sm tracking-tight">
+      <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/search">Discovery</a>
+      <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/">Trending</a>
+      <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/profile">Profile</a>
+    </nav>
+    <button onclick="history.back()" class="flex items-center gap-2 text-[#a3a6ff] hover:text-white text-sm font-medium transition-colors">
+      <span class="material-symbols-outlined text-xl">arrow_back</span> Back
+    </button>
+  </div>
+</header>
+
+<!-- Backdrop Hero -->
+<div class="relative w-full h-[60vh] overflow-hidden">
+  <img id="hero-backdrop" class="w-full h-full object-cover" src="" alt=""/>
+  <div class="absolute inset-0 bg-gradient-to-t from-[#060e20] via-[#060e20]/50 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-[#060e20]/80 to-transparent"></div>
+</div>
+
+<!-- Main Content -->
+<main class="relative -mt-48 z-10 px-8 md:px-16 pb-24 max-w-7xl mx-auto">
+  <div class="flex flex-col md:flex-row gap-10">
+
+    <!-- Poster -->
+    <div class="flex-shrink-0">
+      <img id="movie-poster" class="w-56 md:w-64 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.6)] border border-white/10" src="" alt=""/>
+    </div>
+
+    <!-- Details -->
+    <div class="flex-1 pt-4 md:pt-24">
+      <!-- Genres -->
+      <div id="movie-genres" class="flex flex-wrap gap-2 mb-4"></div>
+
+      <!-- Title -->
+      <h1 id="movie-title" class="font-headline text-4xl md:text-6xl font-black tracking-tight text-white mb-2"></h1>
+      <p id="movie-tagline" class="text-primary italic text-lg mb-4"></p>
+
+      <!-- Meta -->
+      <div id="movie-meta" class="flex flex-wrap gap-6 items-center text-on-surface-variant text-sm mb-6"></div>
+
+      <!-- Rating -->
+      <div class="flex items-center gap-3 mb-8">
+        <div class="flex items-center gap-2 bg-secondary/20 border border-secondary/30 px-4 py-2 rounded-full">
+          <span class="material-symbols-outlined text-secondary" style="font-variation-settings:'FILL' 1;">star</span>
+          <span id="movie-rating" class="text-secondary font-bold text-lg"></span>
+          <span id="movie-votes" class="text-on-surface-variant text-xs"></span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap gap-4 mb-8">
+        <button id="btn-favorite" onclick="toggleFavorite()"
+          class="flex items-center gap-2 px-6 py-3 rounded-full border border-outline-variant/30 bg-surface-container hover:bg-surface-bright transition-all font-headline font-bold text-sm">
+          <span class="material-symbols-outlined text-tertiary" id="fav-icon">favorite_border</span>
+          <span id="fav-text">Add to Favorites</span>
+        </button>
+        <button id="btn-watchlist" onclick="toggleWatchlist()"
+          class="flex items-center gap-2 px-6 py-3 rounded-full border border-outline-variant/30 bg-surface-container hover:bg-surface-bright transition-all font-headline font-bold text-sm">
+          <span class="material-symbols-outlined text-primary" id="wl-icon">bookmark_border</span>
+          <span id="wl-text">Add to Watchlist</span>
+        </button>
+        <a id="btn-homepage" href="#" target="_blank" class="hidden items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-br from-primary to-primary-dim text-on-primary font-headline font-bold text-sm hover:shadow-[0_0_20px_rgba(163,166,255,0.3)] transition-all">
+          <span class="material-symbols-outlined text-sm">open_in_new</span> Official Site
+        </a>
+      </div>
+
+      <!-- Overview -->
+      <div class="mb-4">
+        <h2 class="font-headline font-bold text-lg text-on-surface mb-2">Overview</h2>
+        <p id="movie-overview" class="text-on-surface-variant leading-relaxed text-base max-w-2xl"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Where to Watch -->
+  <section class="mt-16">
+    <h2 class="font-headline text-2xl font-bold text-on-surface mb-6">Where to Watch</h2>
+    <div id="providers-section">
+      <div class="text-on-surface-variant text-sm animate-pulse">Loading providers…</div>
+    </div>
+  </section>
+
+  <!-- Cast -->
+  <section class="mt-16">
+    <h2 class="font-headline text-2xl font-bold text-on-surface mb-6">Top Cast</h2>
+    <div id="cast-row" class="flex gap-4 overflow-x-auto pb-4 cast-scroll">
+      <!-- populated by JS -->
+      <div class="flex-none w-28 h-40 rounded-xl bg-surface-container animate-pulse"></div>
+      <div class="flex-none w-28 h-40 rounded-xl bg-surface-container animate-pulse"></div>
+      <div class="flex-none w-28 h-40 rounded-xl bg-surface-container animate-pulse"></div>
+      <div class="flex-none w-28 h-40 rounded-xl bg-surface-container animate-pulse"></div>
+      <div class="flex-none w-28 h-40 rounded-xl bg-surface-container animate-pulse"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#060e20] w-full py-8 border-t border-[#40485d]/15 mt-8">
+  <div class="flex justify-between items-center px-12">
+    <span class="text-lg font-bold text-[#dee5ff] font-headline"><a href="/">CINEVIEW</a></span>
+    <span class="text-xs tracking-widest uppercase text-[#6366f1]">© 2025 CINEVIEW. AI-POWERED MOVIE DISCOVERY.</span>
+  </div>
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const MOVIE_ID = params.get('id');
+
+  // ── LocalStorage helpers ───────────────────────────────────────────────────
+  function getList(key) { return JSON.parse(localStorage.getItem(key) || '[]'); }
+  function saveList(key, list) { localStorage.setItem(key, JSON.stringify(list)); }
+  function inList(key, id) { return getList(key).some(m => m.id === id); }
+  function addToList(key, movie) {
+    const list = getList(key);
+    if (!list.some(m => m.id === movie.id)) { list.unshift(movie); saveList(key, list); }
+  }
+  function removeFromList(key, id) {
+    saveList(key, getList(key).filter(m => m.id !== id));
+  }
+
+  let currentMovie = null;
+
+  function updateButtons() {
+    if (!currentMovie) return;
+    const isFav = inList('favorites', currentMovie.id);
+    const isWl  = inList('watchlist', currentMovie.id);
+    document.getElementById('fav-icon').textContent  = isFav ? 'favorite' : 'favorite_border';
+    document.getElementById('fav-text').textContent  = isFav ? 'Favorited ✓' : 'Add to Favorites';
+    document.getElementById('wl-icon').textContent   = isWl  ? 'bookmark' : 'bookmark_border';
+    document.getElementById('wl-text').textContent   = isWl  ? 'In Watchlist ✓' : 'Add to Watchlist';
+  }
+
+  function toggleFavorite() {
+    if (!currentMovie) return;
+    if (inList('favorites', currentMovie.id)) {
+      removeFromList('favorites', currentMovie.id);
+    } else {
+      addToList('favorites', currentMovie);
+    }
+    updateButtons();
+  }
+
+  function toggleWatchlist() {
+    if (!currentMovie) return;
+    if (inList('watchlist', currentMovie.id)) {
+      removeFromList('watchlist', currentMovie.id);
+    } else {
+      addToList('watchlist', currentMovie);
+    }
+    updateButtons();
+  }
+
+  // ── Load Movie Details ─────────────────────────────────────────────────────
+  async function loadMovie() {
+    if (!MOVIE_ID) { document.body.innerHTML = '<p class="text-center mt-40 text-error text-2xl">No movie ID provided.</p>'; return; }
+
+    try {
+      const movie = await fetch(`/api/movie/${MOVIE_ID}`).then(r => r.json());
+      currentMovie = { id: movie.id, title: movie.title, poster: movie.poster, year: (movie.release_date||'').slice(0,4), rating: movie.rating, overview: movie.overview };
+
+      document.title = `${movie.title} – CINEVIEW`;
+      document.getElementById('hero-backdrop').src = movie.backdrop;
+      document.getElementById('hero-backdrop').alt = movie.title;
+      document.getElementById('movie-poster').src  = movie.poster || `https://placehold.co/256x384/0f1930/a3a6ff?text=${encodeURIComponent(movie.title)}`;
+      document.getElementById('movie-poster').alt  = movie.title;
+      document.getElementById('movie-title').textContent   = movie.title;
+      document.getElementById('movie-tagline').textContent = movie.tagline;
+      document.getElementById('movie-overview').textContent = movie.overview;
+      document.getElementById('movie-rating').textContent  = `${movie.rating} / 10`;
+      document.getElementById('movie-votes').textContent   = `(${movie.votes.toLocaleString()} votes)`;
+
+      // Genres
+      document.getElementById('movie-genres').innerHTML = movie.genres.map(g =>
+        `<span class="bg-primary/20 text-primary text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">${g}</span>`
+      ).join('');
+
+      // Meta
+      const runtime = movie.runtime ? `${Math.floor(movie.runtime/60)}h ${movie.runtime%60}m` : '';
+      document.getElementById('movie-meta').innerHTML = `
+        ${movie.release_date ? `<span>🗓 ${movie.release_date}</span>` : ''}
+        ${runtime ? `<span>⏱ ${runtime}</span>` : ''}
+        ${movie.status ? `<span class="bg-surface-container px-3 py-1 rounded-full text-xs">${movie.status}</span>` : ''}
+      `;
+
+      // Homepage button
+      if (movie.homepage) {
+        const hpBtn = document.getElementById('btn-homepage');
+        hpBtn.href = movie.homepage;
+        hpBtn.classList.remove('hidden');
+        hpBtn.classList.add('flex');
+      }
+
+      updateButtons();
+    } catch(e) { console.error('Movie detail error', e); }
+  }
+
+  // ── Load Cast ──────────────────────────────────────────────────────────────
+  async function loadCast() {
+    try {
+      const data = await fetch(`/api/movie/${MOVIE_ID}/cast`).then(r => r.json());
+      document.getElementById('cast-row').innerHTML = data.cast.map(c => `
+        <div class="flex-none w-28 text-center">
+          <img src="${c.photo || `https://placehold.co/112x168/0f1930/a3a6ff?text=${encodeURIComponent(c.name.split(' ')[0])}`}"
+            alt="${c.name}" class="w-28 h-40 object-cover rounded-xl mb-2 border border-white/10"/>
+          <p class="text-on-surface text-xs font-bold truncate">${c.name}</p>
+          <p class="text-on-surface-variant text-[10px] truncate">${c.character}</p>
+        </div>`).join('');
+    } catch(e) { console.error('Cast error', e); }
+  }
+
+  // ── Load Providers ─────────────────────────────────────────────────────────
+  async function loadProviders() {
+    try {
+      const p = await fetch(`/api/movie/${MOVIE_ID}/providers`).then(r => r.json());
+      const hasSomething = p.stream.length || p.rent.length || p.buy.length;
+      if (!hasSomething) {
+        document.getElementById('providers-section').innerHTML =
+          `<p class="text-on-surface-variant text-sm">No streaming providers found for your region.</p>`;
+        return;
+      }
+
+      const renderGroup = (label, list) => {
+        if (!list.length) return '';
+        return `
+          <div class="mb-6">
+            <p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-3">${label}</p>
+            <div class="flex flex-wrap gap-3">
+              ${list.map(prov => `
+                <div class="flex flex-col items-center gap-1 group cursor-pointer" onclick="window.open('${p.link}','_blank')">
+                  <img src="${prov.logo}" alt="${prov.name}" class="provider-logo border border-white/10 hover:scale-110 transition-transform"/>
+                  <span class="text-[10px] text-on-surface-variant text-center w-14 truncate">${prov.name}</span>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      };
+
+      document.getElementById('providers-section').innerHTML =
+        renderGroup('Stream', p.stream) +
+        renderGroup('Rent', p.rent) +
+        renderGroup('Buy', p.buy);
+
+    } catch(e) {
+      document.getElementById('providers-section').innerHTML =
+        `<p class="text-on-surface-variant text-sm">Provider info unavailable.</p>`;
+    }
+  }
+
+  // ── Boot ───────────────────────────────────────────────────────────────────
+  if (MOVIE_ID) {
+    loadMovie();
+    loadCast();
+    loadProviders();
+  }
+</script>
+</body>
+</html>

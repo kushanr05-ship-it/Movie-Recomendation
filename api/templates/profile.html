@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CINEVIEW – My Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    darkMode:"class",
+    theme:{extend:{colors:{
+      "primary":"#a3a6ff","primary-dim":"#6063ee","on-primary":"#0f00a4",
+      "secondary":"#f8a010","tertiary":"#ff6f7e","error":"#ff6e84",
+      "on-surface":"#dee5ff","on-surface-variant":"#a3aac4","surface":"#060e20","background":"#060e20",
+      "surface-container":"#0f1930","surface-container-low":"#091328","surface-container-high":"#141f38",
+      "surface-container-highest":"#192540","surface-bright":"#1f2b49","outline-variant":"#40485d",
+    },fontFamily:{"headline":["Plus Jakarta Sans"],"body":["Inter"]}}}
+  }
+</script>
+<style>
+  body{background:#060e20;color:#dee5ff;}
+  .glass{background:rgba(15,25,48,0.6);backdrop-filter:blur(12px);}
+  .modal { background:rgba(0,0,0,0.8); backdrop-filter:blur(4px); }
+  
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+  }
+</style>
+</head>
+<body class="font-body min-h-screen pb-20">
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-[#060e20]/80 backdrop-blur-xl shadow-[0_4px_24px_0_rgba(99,102,241,0.1)]">
+  <div class="flex justify-between items-center w-full px-8 py-4">
+    <div class="text-2xl font-black tracking-tighter text-[#dee5ff] uppercase font-headline"><a href="/">CINEVIEW</a></div>
+    <nav class="hidden md:flex items-center gap-8 text-sm tracking-tight">
+      <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/search">Discovery</a>
+      <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/">Trending</a>
+      <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/search#genres">Genres</a>
+      <a class="text-[#dee5ff] border-b-2 border-[#6366f1] pb-1 font-headline" href="/profile">Profile</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <button class="p-2 rounded-full hover:bg-[#1f2b49]/50 transition-all">
+        <span class="material-symbols-outlined text-[#a3a6ff]">notifications</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="pt-28 px-4 md:px-8 max-w-7xl mx-auto">
+
+  <!-- Profile Header -->
+  <div class="flex flex-col items-center md:items-start md:flex-row gap-8 mb-12">
+    <div class="relative flex-shrink-0">
+      <img id="profile-img" src="https://ui-avatars.com/api/?name=Julian+Thorne&background=a3a6ff&color=0f00a4&size=150" alt="Profile" class="w-32 h-32 rounded-full object-cover shadow-lg border-4 border-surface-container-high">
+      <div class="absolute -bottom-2 -right-2 bg-secondary rounded-full w-10 h-10 flex items-center justify-center shadow-md cursor-pointer hover:scale-110 transition-transform" onclick="openEditModal()">
+        <span class="material-symbols-outlined text-on-primary text-xl" style="font-variation-settings:'FILL' 1;">edit</span>
+      </div>
+    </div>
+    
+    <div class="text-center md:text-left flex-1">
+      <div class="flex flex-col md:flex-row md:items-center gap-3 mb-2 justify-center md:justify-start">
+        <span class="bg-secondary/20 text-secondary text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-secondary/30 flex items-center w-max mx-auto md:mx-0">
+          <span class="material-symbols-outlined text-xs mr-1" style="font-variation-settings:'FILL' 1;">workspace_premium</span> PREMIUM MEMBER
+        </span>
+      </div>
+      <h1 id="profile-name" class="font-headline text-4xl md:text-5xl font-black text-on-surface mb-6">Julian Thorne</h1>
+      
+      <!-- Stats -->
+      <div class="flex flex-wrap justify-center md:justify-start gap-x-8 gap-y-4 mb-6">
+        <div class="text-center md:text-left">
+          <p id="stat-watched" class="font-headline text-2xl font-black text-white">320</p>
+          <p class="text-on-surface-variant text-[11px] uppercase tracking-widest">Movies Watched</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p id="stat-collections" class="font-headline text-2xl font-black text-white">12</p>
+          <p class="text-on-surface-variant text-[11px] uppercase tracking-widest">Collections</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p id="stat-hours" class="font-headline text-2xl font-black text-white">842</p>
+          <p class="text-on-surface-variant text-[11px] uppercase tracking-widest">Hours Logged</p>
+        </div>
+        <div class="text-center md:text-left">
+          <p id="stat-rating" class="font-headline text-2xl font-black text-white">4.8</p>
+          <p class="text-on-surface-variant text-[11px] uppercase tracking-widest">Avg Rating</p>
+        </div>
+      </div>
+      
+      <div class="flex gap-3 justify-center md:justify-start">
+        <button onclick="openEditModal()" class="px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-bright border border-outline-variant/30 text-sm font-bold transition-colors flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">edit</span> Edit Profile
+        </button>
+        <button class="px-5 py-2.5 rounded-full bg-surface-container-high hover:bg-surface-bright border border-outline-variant/30 text-sm font-bold transition-colors flex items-center gap-2">
+          <span class="material-symbols-outlined text-sm">share</span> Share
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full h-px bg-outline-variant/20 mb-8"></div>
+
+  <!-- Tabs and Filter -->
+  <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+    <div class="flex gap-6 overflow-x-auto w-full md:w-auto no-scrollbar pb-2">
+      <button id="tab-wl" onclick="switchTab('watchlist')" class="font-headline text-lg font-bold border-b-2 border-primary text-primary pb-2 whitespace-nowrap transition-colors">
+        Watchlist <span id="wl-count-badge" class="ml-2 bg-primary/20 text-primary text-xs px-2 py-0.5 rounded-full">14</span>
+      </button>
+      <button id="tab-fav" onclick="switchTab('favorites')" class="font-headline text-lg font-bold border-b-2 border-transparent text-on-surface-variant hover:text-on-surface pb-2 whitespace-nowrap transition-colors">
+        Favorites
+      </button>
+      <button id="tab-rec" onclick="switchTab('history')" class="font-headline text-lg font-bold border-b-2 border-transparent text-on-surface-variant hover:text-on-surface pb-2 whitespace-nowrap transition-colors">
+        Recommendation History
+      </button>
+    </div>
+    
+    <button class="flex items-center gap-2 px-4 py-2 bg-surface-container rounded-lg border border-outline-variant/20 text-sm font-bold text-on-surface-variant hover:text-white transition-colors flex-shrink-0">
+      <span class="material-symbols-outlined text-lg">filter_list</span> Filter
+    </button>
+  </div>
+
+  <!-- Watchlist Section -->
+  <section id="section-watchlist">
+    <div id="grid-watchlist" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+      <!-- populated by JS -->
+    </div>
+    <div id="empty-watchlist" class="hidden flex flex-col items-center py-20 text-center">
+      <span class="material-symbols-outlined text-5xl text-on-surface-variant mb-4">bookmark_border</span>
+      <h2 class="font-headline text-xl font-bold text-on-surface mb-2">Watchlist is Empty</h2>
+      <a href="/search" class="text-primary hover:underline text-sm">Browse Movies</a>
+    </div>
+  </section>
+
+  <!-- Favorites Section -->
+  <section id="section-favorites" class="hidden">
+    <div id="grid-favorites" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+      <!-- populated by JS -->
+    </div>
+    <div id="empty-favorites" class="hidden flex flex-col items-center py-20 text-center">
+      <span class="material-symbols-outlined text-5xl text-on-surface-variant mb-4">favorite_border</span>
+      <h2 class="font-headline text-xl font-bold text-on-surface mb-2">No Favorites Yet</h2>
+      <a href="/search" class="text-primary hover:underline text-sm">Browse Movies</a>
+    </div>
+  </section>
+  
+  <!-- Recommendation History -->
+  <section id="section-history" class="hidden">
+    <div class="flex flex-col items-center py-20 text-center">
+      <span class="material-symbols-outlined text-5xl text-on-surface-variant mb-4">history</span>
+      <h2 class="font-headline text-xl font-bold text-on-surface mb-2">No Recent Recommendations</h2>
+      <p class="text-on-surface-variant text-sm mb-4">You haven't used the AI discovery feature recently.</p>
+      <a href="/search" class="px-6 py-2.5 bg-gradient-to-br from-primary to-primary-dim text-on-primary rounded-full font-bold text-sm">Discover Now</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Edit Profile Modal -->
+<div id="edit-modal" class="fixed inset-0 z-[100] modal hidden flex items-center justify-center px-4 opacity-0 transition-opacity duration-300">
+  <div class="bg-surface-container border border-outline-variant/20 p-8 rounded-2xl shadow-2xl max-w-md w-full transform scale-95 transition-transform duration-300" id="edit-modal-content">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="font-headline text-2xl font-bold text-white">Edit Profile</h2>
+      <button onclick="closeEditModal()" class="text-on-surface-variant hover:text-white">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Display Name</label>
+        <input type="text" id="edit-name" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-3 px-4 text-white focus:ring-1 focus:ring-primary focus:border-primary transition-colors" value="Julian Thorne">
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Movies Watched</label>
+          <input type="number" id="edit-watched" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-3 px-4 text-white focus:ring-1 focus:ring-primary focus:border-primary transition-colors">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Collections</label>
+          <input type="number" id="edit-collections" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-3 px-4 text-white focus:ring-1 focus:ring-primary focus:border-primary transition-colors">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Hours Logged</label>
+          <input type="number" id="edit-hours" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-3 px-4 text-white focus:ring-1 focus:ring-primary focus:border-primary transition-colors">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Avg Rating</label>
+          <input type="number" step="0.1" id="edit-rating" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg py-3 px-4 text-white focus:ring-1 focus:ring-primary focus:border-primary transition-colors">
+        </div>
+      </div>
+    </div>
+    
+    <div class="mt-8 flex justify-end gap-3">
+      <button onclick="closeEditModal()" class="px-5 py-2.5 rounded-lg text-on-surface-variant font-bold hover:bg-surface-container-high transition-colors">Cancel</button>
+      <button onclick="saveProfile()" class="px-5 py-2.5 rounded-lg bg-primary text-on-primary font-bold hover:bg-primary-dim transition-colors shadow-lg shadow-primary/20">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Profile Data Management ────────────────────────────────────────────────
+  const defaultProfile = {
+    name: "Julian Thorne",
+    watched: 320,
+    collections: 12,
+    hours: 842,
+    rating: 4.8
+  };
+
+  function getProfile() {
+    try {
+      const p = localStorage.getItem('user_profile');
+      return p ? JSON.parse(p) : defaultProfile;
+    } catch { return defaultProfile; }
+  }
+
+  function saveProfileData(data) {
+    localStorage.setItem('user_profile', JSON.stringify(data));
+    updateProfileUI();
+  }
+
+  function updateProfileUI() {
+    const p = getProfile();
+    document.getElementById('profile-name').textContent = p.name;
+    document.getElementById('stat-watched').textContent = p.watched;
+    document.getElementById('stat-collections').textContent = p.collections;
+    document.getElementById('stat-hours').textContent = p.hours;
+    document.getElementById('stat-rating').textContent = p.rating;
+    
+    // Update avatar based on name
+    const encodedName = encodeURIComponent(p.name);
+    document.getElementById('profile-img').src = `https://ui-avatars.com/api/?name=${encodedName}&background=a3a6ff&color=0f00a4&size=150&bold=true`;
+  }
+
+  // ── Modal Logic ───────────────────────────────────────────────────────────
+  const modal = document.getElementById('edit-modal');
+  const modalContent = document.getElementById('edit-modal-content');
+
+  function openEditModal() {
+    const p = getProfile();
+    document.getElementById('edit-name').value = p.name;
+    document.getElementById('edit-watched').value = p.watched;
+    document.getElementById('edit-collections').value = p.collections;
+    document.getElementById('edit-hours').value = p.hours;
+    document.getElementById('edit-rating').value = p.rating;
+    
+    modal.classList.remove('hidden');
+    // slight delay for transition
+    setTimeout(() => {
+      modal.classList.remove('opacity-0');
+      modalContent.classList.remove('scale-95');
+    }, 10);
+  }
+
+  function closeEditModal() {
+    modal.classList.add('opacity-0');
+    modalContent.classList.add('scale-95');
+    setTimeout(() => {
+      modal.classList.add('hidden');
+    }, 300);
+  }
+
+  function saveProfile() {
+    const p = {
+      name: document.getElementById('edit-name').value || "User",
+      watched: document.getElementById('edit-watched').value || 0,
+      collections: document.getElementById('edit-collections').value || 0,
+      hours: document.getElementById('edit-hours').value || 0,
+      rating: document.getElementById('edit-rating').value || 0
+    };
+    saveProfileData(p);
+    closeEditModal();
+  }
+
+  // ── Movies List Logic ─────────────────────────────────────────────────────
+  function getList(key) { return JSON.parse(localStorage.getItem(key) || '[]'); }
+  function saveList(key, list) { localStorage.setItem(key, JSON.stringify(list)); }
+
+  function buildCard(movie, listKey) {
+    const poster = movie.poster || `https://placehold.co/200x300/0f1930/a3a6ff?text=${encodeURIComponent(movie.title)}`;
+    const icon = listKey === 'favorites' ? 'favorite' : 'bookmark';
+    const iconColor = listKey === 'favorites' ? 'text-tertiary' : 'text-primary';
+    const link = movie.id ? `/movie?id=${movie.id}` : '#';
+    
+    return `
+      <div class="group flex flex-col gap-3">
+        <a href="${link}" class="relative aspect-[2/3] rounded-xl overflow-hidden bg-surface-container cursor-pointer hover:scale-[1.03] transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)] block">
+          <img src="${poster}" alt="${movie.title}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+          
+          <button onclick="event.preventDefault(); removeItem('${listKey}', ${movie.id})"
+            class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 backdrop-blur flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity hover:bg-error/80 z-10">
+            <span class="material-symbols-outlined text-white text-base">close</span>
+          </button>
+          
+          <div class="absolute top-3 left-3 bg-black/60 backdrop-blur px-2 py-1 rounded-md flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span class="material-symbols-outlined ${iconColor} text-[12px]" style="font-variation-settings:'FILL' 1;">${icon}</span>
+            <span class="text-white text-xs font-bold">${movie.rating}</span>
+          </div>
+          
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+            <div class="bg-primary/90 text-on-primary font-bold text-xs px-4 py-2 rounded-full flex items-center gap-1 backdrop-blur shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all">
+              <span class="material-symbols-outlined text-sm">play_arrow</span> Watch Now
+            </div>
+          </div>
+        </a>
+        <div>
+          <h3 class="font-headline font-bold text-white text-sm line-clamp-1 mb-1"><a href="${link}" class="hover:text-primary transition-colors">${movie.title}</a></h3>
+          <p class="text-on-surface-variant text-xs flex items-center gap-1">
+            <span class="truncate max-w-[100px]">${movie.genres ? movie.genres[0] : 'Movie'}</span> &bull; <span>${movie.year || ''}</span>
+          </p>
+        </div>
+      </div>`;
+  }
+
+  function removeItem(listKey, id) {
+    const list = getList(listKey).filter(m => m.id !== id);
+    saveList(listKey, list);
+    renderMovies();
+  }
+
+  function renderMovies() {
+    const favs = getList('favorites');
+    const wl   = getList('watchlist');
+
+    // Update counts on tabs
+    document.getElementById('wl-count-badge').textContent = wl.length;
+
+    // Favorites
+    const favGrid  = document.getElementById('grid-favorites');
+    const favEmpty = document.getElementById('empty-favorites');
+    if (favs.length) {
+      favGrid.innerHTML = favs.map(m => buildCard(m, 'favorites')).join('');
+      favGrid.classList.remove('hidden');
+      favEmpty.classList.add('hidden');
+    } else {
+      favGrid.innerHTML = '';
+      favGrid.classList.add('hidden');
+      favEmpty.classList.remove('hidden');
+    }
+
+    // Watchlist
+    const wlGrid  = document.getElementById('grid-watchlist');
+    const wlEmpty = document.getElementById('empty-watchlist');
+    if (wl.length) {
+      wlGrid.innerHTML = wl.map(m => buildCard(m, 'watchlist')).join('');
+      wlGrid.classList.remove('hidden');
+      wlEmpty.classList.add('hidden');
+    } else {
+      wlGrid.innerHTML = '';
+      wlGrid.classList.add('hidden');
+      wlEmpty.classList.remove('hidden');
+    }
+  }
+
+  function switchTab(tab) {
+    const isFav = tab === 'favorites';
+    const isWl = tab === 'watchlist';
+    const isRec = tab === 'history';
+    
+    document.getElementById('section-favorites').classList.toggle('hidden', !isFav);
+    document.getElementById('section-watchlist').classList.toggle('hidden', !isWl);
+    document.getElementById('section-history').classList.toggle('hidden', !isRec);
+
+    const activeClass = "font-headline text-lg font-bold border-b-2 border-primary text-primary pb-2 whitespace-nowrap transition-colors";
+    const inactiveClass = "font-headline text-lg font-bold border-b-2 border-transparent text-on-surface-variant hover:text-on-surface pb-2 whitespace-nowrap transition-colors";
+
+    document.getElementById('tab-fav').className = isFav ? activeClass : inactiveClass;
+    document.getElementById('tab-wl').className = isWl ? activeClass : inactiveClass;
+    document.getElementById('tab-rec').className = isRec ? activeClass : inactiveClass;
+  }
+
+  // ── Refresh real TMDB posters for any stale/fake poster URLs ───────────────
+  async function refreshPosters(listKey) {
+    const list = getList(listKey);
+    if (!list.length) return;
+    let updated = false;
+    for (let i = 0; i < list.length; i++) {
+      const m = list[i];
+      // Only refresh if poster is missing, a placeholder, or not from TMDB
+      const needsRefresh = !m.poster ||
+        m.poster.includes('placehold') ||
+        m.poster.includes('placeholder') ||
+        m.poster.includes('via.placeholder') ||
+        !m.poster.includes('image.tmdb.org');
+      if (m.id && needsRefresh) {
+        try {
+          const data = await fetch('/api/movie/' + m.id).then(r => r.json());
+          if (data.poster_path) {
+            list[i].poster = 'https://image.tmdb.org/t/p/w500' + data.poster_path;
+            list[i].title = data.title || m.title;
+            list[i].rating = data.vote_average ? Math.round(data.vote_average * 10) / 10 : m.rating;
+            list[i].year = (data.release_date || '').slice(0, 4) || m.year;
+            list[i].overview = data.overview || m.overview;
+            updated = true;
+          }
+        } catch(e) { /* keep old data on error */ }
+      }
+    }
+    if (updated) {
+      saveList(listKey, list);
+    }
+    return updated;
+  }
+
+  // Initialize
+  updateProfileUI();
+  // First render with whatever is in localStorage
+  renderMovies();
+  // Then silently refresh any stale posters from TMDB and re-render
+  Promise.all([refreshPosters('favorites'), refreshPosters('watchlist')])
+    .then(results => { if (results[0] || results[1]) renderMovies(); });
+</script>
+</body>
+</html>

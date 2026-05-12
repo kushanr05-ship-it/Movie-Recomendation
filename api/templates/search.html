@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CINEVIEW – Discovery</title>
+    <meta name="description" content="Discover movies now playing in theatres and search by mood using AI-powered recommendations." />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#9396ff", "on-primary": "#0f00a4", "on-surface": "#dee5ff",
+                        "inverse-on-surface": "#4d556b", "tertiary-fixed": "#ff9099", "primary": "#a3a6ff",
+                        "on-primary-container": "#0a0081", "on-secondary-container": "#fff6f0",
+                        "tertiary-fixed-dim": "#ff7986", "inverse-surface": "#faf8ff",
+                        "surface-container-high": "#141f38", "surface-container": "#0f1930",
+                        "on-tertiary": "#490010", "surface-bright": "#1f2b49", "tertiary": "#ff6f7e",
+                        "on-error": "#490013", "on-surface-variant": "#a3aac4", "surface-tint": "#a3a6ff",
+                        "primary-fixed-dim": "#8387ff", "outline-variant": "#40485d",
+                        "surface-container-low": "#091328", "surface-variant": "#192540",
+                        "on-primary-fixed-variant": "#0e009d", "surface-dim": "#060e20",
+                        "on-tertiary-fixed": "#39000b", "on-background": "#dee5ff", "secondary-dim": "#e79400",
+                        "error-container": "#a70138", "secondary-container": "#855300", "error": "#ff6e84",
+                        "primary-fixed": "#9396ff", "secondary-fixed": "#ffc885", "primary-dim": "#6063ee",
+                        "on-primary-fixed": "#000000", "on-tertiary-fixed-variant": "#780021",
+                        "error-dim": "#d73357", "on-tertiary-container": "#100001", "tertiary-dim": "#ff6f7e",
+                        "secondary": "#f8a010", "tertiary-container": "#fc4563",
+                        "on-secondary-fixed-variant": "#724700", "on-secondary": "#4a2c00",
+                        "surface-container-lowest": "#000000", "background": "#060e20",
+                        "surface-container-highest": "#192540", "secondary-fixed-dim": "#ffb554",
+                        "outline": "#6d758c", "on-secondary-fixed": "#4c2e00",
+                        "on-error-container": "#ffb2b9", "surface": "#060e20", "inverse-primary": "#494bd7"
+                    },
+                    fontFamily: { "headline": ["Plus Jakarta Sans"], "body": ["Inter"], "label": ["Inter"] },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-panel { background: rgba(15, 25, 48, 0.6); backdrop-filter: blur(12px); }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 16px; width: 16px;
+            border-radius: 50%; background: #a3a6ff; cursor: pointer;
+            box-shadow: 0 0 8px rgba(163, 166, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30 selection:text-primary">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 w-full z-50 bg-[#060e20]/60 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(99,102,241,0.12)]">
+        <div class="flex justify-between items-center w-full px-8 py-4">
+            <div class="text-2xl font-black tracking-tighter text-[#dee5ff] uppercase font-headline"><a href="/">CINEVIEW</a></div>
+            <nav class="hidden md:flex items-center gap-8 text-sm tracking-tight">
+                <a class="text-[#dee5ff] border-b-2 border-[#6366f1] pb-1 font-headline" href="/search">Discovery</a>
+                <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/">Trending</a>
+                <a class="text-[#a3aac4] hover:text-[#dee5ff] transition-colors font-headline" href="/#genres">Genres</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-[#1f2b49]/50 transition-all duration-300 active:scale-95">
+                    <span class="material-symbols-outlined text-[#a3a6ff]">notifications</span>
+                </button>
+                <button class="p-2 rounded-full hover:bg-[#1f2b49]/50 transition-all duration-300 active:scale-95">
+                    <span class="material-symbols-outlined text-[#a3a6ff]">account_circle</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-12 px-8 min-h-screen">
+        <!-- Search Bar -->
+        <section class="mb-12 max-w-5xl mx-auto">
+            <div class="relative">
+                <div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+                    <span class="material-symbols-outlined text-primary text-2xl">search</span>
+                </div>
+                <input id="ai-search-input"
+                    class="w-full bg-surface-container-low border-none rounded-xl py-6 pl-16 pr-8 text-xl font-headline placeholder:text-on-surface-variant/40 focus:ring-1 focus:ring-primary/40 focus:bg-surface-container transition-all shadow-xl"
+                    placeholder="Search movies, moods, or directors..." type="text" />
+                <div class="absolute inset-y-0 right-4 flex items-center gap-2">
+                    <kbd class="hidden md:inline-flex items-center px-3 py-1 bg-surface-variant text-on-surface-variant text-xs rounded-lg border border-outline-variant/20">ENTER</kbd>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Filter Sidebar -->
+            <aside class="w-full lg:w-72 flex-shrink-0 space-y-10">
+                <div>
+                    <h3 class="font-headline text-on-surface font-bold text-lg mb-4 tracking-tight">Genre</h3>
+                    <div class="flex flex-wrap gap-2" id="genre-filters">
+                        <button onclick="filterByGenre('Sci-Fi', this)" class="genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high">Sci-Fi</button>
+                        <button onclick="filterByGenre('Drama', this)" class="genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high">Drama</button>
+                        <button onclick="filterByGenre('Action', this)" class="genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high">Action</button>
+                        <button onclick="filterByGenre('Horror', this)" class="genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high">Horror</button>
+                        <button onclick="filterByGenre('Comedy', this)" class="genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high">Comedy</button>
+                        <button onclick="filterByGenre('Indie', this)" class="genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high">Indie</button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-headline text-on-surface font-bold text-lg mb-4 tracking-tight">Vibe &amp; Mood</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="searchByMood('Tense thriller')" class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-surface-container border border-outline-variant/10 text-xs font-bold uppercase tracking-widest hover:border-primary/40 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">bolt</span> Tense
+                        </button>
+                        <button onclick="searchByMood('Mind-bending cerebral')" class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-surface-container border border-outline-variant/10 text-primary text-xs font-bold uppercase tracking-widest hover:border-primary/40 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">psychology</span> Cerebral
+                        </button>
+                        <button onclick="searchByMood('Feel-good uplifting')" class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-surface-container border border-outline-variant/10 text-xs font-bold uppercase tracking-widest hover:border-primary/40 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">favorite</span> Feel-Good
+                        </button>
+                        <button onclick="searchByMood('Surreal dreamlike')" class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl bg-surface-container border border-outline-variant/10 text-xs font-bold uppercase tracking-widest hover:border-primary/40 transition-colors">
+                            <span class="material-symbols-outlined text-[16px]">visibility</span> Surreal
+                        </button>
+                    </div>
+                </div>
+                <button onclick="loadNowPlaying()" class="w-full py-4 text-on-surface-variant text-xs font-bold uppercase tracking-widest hover:text-primary transition-colors flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-sm">restart_alt</span> Reset to Now Playing
+                </button>
+            </aside>
+
+            <!-- Results Grid -->
+            <div class="flex-grow">
+                <div class="flex items-end justify-between mb-8">
+                    <div>
+                        <h2 id="results-heading" class="font-headline text-2xl font-extrabold text-on-surface">Now Playing in Theatres</h2>
+                        <p id="results-count" class="text-on-surface-variant text-sm mt-1">Loading fresh releases from TMDB…</p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Sort By</span>
+                        <select class="bg-surface-container-low border-none rounded-lg text-sm font-medium focus:ring-0 cursor-pointer">
+                            <option>Most Relevant</option>
+                            <option>Newest First</option>
+                            <option>Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <div class="aspect-[2/3] rounded-xl bg-surface-container animate-pulse"></div>
+                    <div class="aspect-[2/3] rounded-xl bg-surface-container animate-pulse"></div>
+                    <div class="aspect-[2/3] rounded-xl bg-surface-container animate-pulse"></div>
+                    <div class="aspect-[2/3] rounded-xl bg-surface-container animate-pulse"></div>
+                    <div class="aspect-[2/3] rounded-xl bg-surface-container animate-pulse"></div>
+                    <div class="aspect-[2/3] rounded-xl bg-surface-container animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#060e20] w-full py-12 border-t border-[#40485d]/15">
+        <div class="flex flex-col md:flex-row justify-between items-center px-12 gap-6">
+            <div class="text-lg font-bold text-[#dee5ff]"><a href="/">CINEVIEW</a></div>
+            <div class="flex flex-wrap justify-center gap-8 text-xs tracking-widest uppercase">
+                <a class="text-[#a3aac4] hover:text-[#a3a6ff] transition-colors" href="#">Privacy Policy</a>
+                <a class="text-[#a3aac4] hover:text-[#a3a6ff] transition-colors" href="#">Terms of Service</a>
+                <a class="text-[#a3aac4] hover:text-[#a3a6ff] transition-colors" href="#">Help Center</a>
+            </div>
+            <div class="text-xs tracking-widest uppercase text-[#6366f1]">© 2025 CINEVIEW. AI-POWERED MOVIE DISCOVERY.</div>
+        </div>
+    </footer>
+
+    <!-- Mobile Nav -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-low/90 backdrop-blur-xl px-4 py-2 flex justify-around items-center z-50">
+        <button class="flex flex-col items-center p-2 text-primary">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+            <span class="text-[10px] font-bold mt-1">Explore</span>
+        </button>
+        <button class="flex flex-col items-center p-2 text-on-surface-variant">
+            <span class="material-symbols-outlined">trending_up</span>
+            <span class="text-[10px] font-bold mt-1">Trending</span>
+        </button>
+        <button onclick="location.href='/profile'" class="flex flex-col items-center p-2 text-on-surface-variant">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px] font-bold mt-1">Profile</span>
+        </button>
+    </nav>
+
+    <script>
+        const searchInput = document.getElementById('ai-search-input');
+        const resultsGrid = document.getElementById('results-grid');
+        const resultsCount = document.getElementById('results-count');
+        const resultsHeading = document.getElementById('results-heading');
+
+        function buildCard(movie, badge = 'In Theatres') {
+            const poster = movie.poster || `https://placehold.co/320x480/0f1930/a3a6ff?text=${encodeURIComponent(movie.title)}`;
+            const link = movie.id ? `/movie?id=${movie.id}` : '#';
+            return `
+                <a href="${link}" class="group relative aspect-[2/3] rounded-xl overflow-hidden bg-surface-container transition-all hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] block">
+                    <img alt="${movie.title}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="${poster}" loading="lazy"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute top-4 right-4 bg-surface-container-high/80 backdrop-blur-md px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="text-xs font-bold text-on-surface">${movie.rating}</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 glass-panel transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="flex gap-2 mb-2">
+                            <span class="bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">${badge}</span>
+                            ${movie.year ? `<span class="bg-surface-variant text-on-surface-variant text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">${movie.year}</span>` : ''}
+                        </div>
+                        <h3 class="font-headline text-xl font-bold text-on-surface group-hover:text-primary transition-colors">${movie.title}</h3>
+                        <p class="text-on-surface-variant text-xs mt-2 line-clamp-2">${movie.overview || ''}</p>
+                    </div>
+                </a>`;
+        }
+
+        function showSkeletons() {
+            resultsGrid.innerHTML = Array(6).fill('<div class="aspect-[2/3] rounded-xl bg-surface-container animate-pulse"></div>').join('');
+        }
+
+        async function loadNowPlaying() {
+            resultsHeading.textContent = 'Now Playing in Theatres';
+            resultsCount.textContent = 'Loading fresh releases…';
+            showSkeletons();
+            // clear genre filter highlights
+            document.querySelectorAll('.genre-btn').forEach(b => b.className = 'genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high');
+            try {
+                const data = await fetch('/api/now-playing').then(r => r.json());
+                resultsCount.textContent = `${data.movies.length} fresh releases from TMDB`;
+                resultsGrid.innerHTML = data.movies.map(m => buildCard(m, 'In Theatres')).join('');
+            } catch(e) {
+                resultsCount.textContent = 'Could not load movies.';
+                resultsGrid.innerHTML = '';
+            }
+        }
+
+        async function filterByGenre(genre, btn) {
+            resultsHeading.textContent = `${genre} Films`;
+            resultsCount.textContent = 'Loading…';
+            showSkeletons();
+            document.querySelectorAll('.genre-btn').forEach(b => b.className = 'genre-btn px-4 py-2 rounded-lg bg-surface-container text-on-surface-variant text-sm transition-all hover:bg-surface-container-high');
+            btn.className = 'genre-btn px-4 py-2 rounded-lg bg-primary text-on-primary font-bold text-sm shadow-[0_0_15px_rgba(163,166,255,0.4)]';
+            try {
+                const data = await fetch(`/api/genre/${genre}`).then(r => r.json());
+                resultsCount.textContent = `${data.movies.length} popular ${genre} movies`;
+                resultsGrid.innerHTML = data.movies.map(m => buildCard(m, genre)).join('');
+            } catch(e) {
+                resultsCount.textContent = 'Could not load movies.';
+            }
+        }
+
+        async function searchByMood(mood) {
+            searchInput.value = mood;
+            await runAISearch(mood);
+        }
+
+        async function runAISearch(query) {
+            resultsHeading.textContent = `Results for "${query}"`;
+            resultsCount.textContent = 'Consulting AI director…';
+            showSkeletons();
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+                if (!response.ok) throw new Error('API failed');
+                const data = await response.json();
+                if (data.movies && data.movies.length > 0) {
+                    resultsCount.textContent = `Found ${data.movies.length} AI-matched movies`;
+                    resultsGrid.innerHTML = data.movies.map(m => buildCard(m, 'AI Match')).join('');
+                } else throw new Error('No movies');
+            } catch(err) {
+                resultsCount.textContent = 'Error fetching recommendations';
+                resultsGrid.innerHTML = `
+                    <div class="col-span-1 md:col-span-2 xl:col-span-3 text-center py-20 text-error">
+                        <span class="material-symbols-outlined text-4xl mb-4">error</span>
+                        <p>Our AI director is taking a break. Please try again later.</p>
+                    </div>`;
+            }
+        }
+
+        searchInput.addEventListener('keypress', async (e) => {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (query) await runAISearch(query);
+            }
+        });
+
+        // Check for ?q= param from navbar
+        const urlParams = new URLSearchParams(window.location.search);
+        const preQuery = urlParams.get('q');
+        if (preQuery) {
+            searchInput.value = preQuery;
+            runAISearch(preQuery);
+        } else {
+            loadNowPlaying();
+        }
+    </script>
+</body>
+
+</html>
